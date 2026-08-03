@@ -1,0 +1,20 @@
+
+> brentor-ai-nextjs@0.1.0 dev
+> next dev
+
+⚠ Port 3000 is in use by process 18508, using available port 3002 instead.
+▲ Next.js 16.2.12 (Turbopack)
+- Local:         http://localhost:3002
+- Network:       http://54.232.189.113:3002
+- Environments: .env.local
+✓ Ready in 510ms
+
+Persisting failed: Unable to open static sorted file referenced from 00000005.meta
+
+Caused by:
+    0: Unable to open static sorted file 00000003.sst
+    1: Failed to open SST file C:\Users\Donyzete\brentor-ai-nextjs\.next\dev\cache/turbopack\v16.2.12\00000003.sst
+    2: O sistema não pode encontrar o arquivo especificado. (os error 2)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
