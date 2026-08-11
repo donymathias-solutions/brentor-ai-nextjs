@@ -53,28 +53,24 @@ export default function ChatTool() {
     <div className="content" style={{ display: 'flex', flexDirection: 'column' }}>
       <div style={{ flex: 1, overflowY: 'auto', marginBottom: '20px', minHeight: '400px' }}>
         {chatHistory.length === 0 ? (
-          <div style={{ textAlign: 'center', color: '#999', marginTop: '40px' }}>
+          <div className="empty" style={{ marginTop: '40px' }}>
             <p>Inicie uma conversa com o assistente Brentor.ai</p>
             <p style={{ fontSize: '12px' }}>Você pode pedir análises, comparações, sínteses ou conselhos estratégicos.</p>
           </div>
         ) : (
           chatHistory.map((msg, i) => (
-            <div key={i} style={{
-              marginBottom: '16px',
-              padding: '12px',
-              borderRadius: '4px',
-              background: msg.role === 'user' ? '#e8f4f8' : '#f0f0f0',
-              textAlign: msg.role === 'user' ? 'right' : 'left'
-            }}>
-              <p style={{ margin: '0 0 4px', fontWeight: 'bold', fontSize: '11px', color: '#666' }}>
-                {msg.role === 'user' ? 'Você' : 'Brentor.ai'}
-              </p>
-              <p style={{ margin: 0, fontSize: '14px' }}>{msg.content}</p>
+            <div key={i} className={`msg ${msg.role === 'user' ? 'user' : 'bot'}`}>
+              <div className="bubble">
+                <p style={{ margin: '0 0 4px', fontWeight: 700, fontSize: '11px', opacity: .7 }}>
+                  {msg.role === 'user' ? 'Você' : 'Brentor.ai'}
+                </p>
+                <p style={{ margin: 0 }}>{msg.content}</p>
+              </div>
             </div>
           ))
         )}
         {loading && (
-          <div style={{ textAlign: 'center', color: '#999' }}>
+          <div className="muted center">
             <p>Processando...</p>
           </div>
         )}
@@ -83,12 +79,13 @@ export default function ChatTool() {
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '8px' }}>
         <input
+          className="input"
           type="text"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Digite sua pergunta ou solicitação..."
           disabled={loading}
-          style={{ flex: 1, padding: '10px', borderRadius: '4px', border: '1px solid #ddd' }}
+          style={{ flex: 1 }}
         />
         <button type="submit" disabled={loading} className="btn-primary">
           {loading ? '...' : '→'}
